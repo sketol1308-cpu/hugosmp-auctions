@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | HugoSMP{% endblock %}
+{% block content %}
+<div class="dash-top">
+  <div><div class="eyebrow">CONTROL PANEL</div><h1>AUCTION <span>INBOX.</span></h1><p class="lead">All community submissions, newest first.</p></div>
+  <form method="POST" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary" type="submit">LOG OUT</button></form>
+</div>
+<div class="stats">
+  <div class="stat"><span>TOTAL SUBMISSIONS</span><strong>{{ submissions|length }}</strong></div>
+  <div class="stat"><span>WAITING FOR REVIEW</span><strong>{{ submissions|selectattr('status', 'equalto', 'Pending')|list|length }}</strong></div>
+  <div class="stat"><span>APPROVED</span><strong>{{ submissions|selectattr('status', 'equalto', 'Approved')|list|length }}</strong></div>
+</div>
+<section class="panel table-panel">
+  <div class="panel-heading"><div><div class="eyebrow">COMMUNITY LISTINGS</div><h2>Submissions</h2></div></div>
+  {% if submissions %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>SELLER</th><th>ITEM</th><th>STARTING PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody>{% for s in submissions %}
+      <tr>
+        <td class="seller">{{ s.username }}</td><td>{{ s.item }}</td><td class="price">{{ "{:,.2f}".format(s.starting_price) }} coins</td>
+        <td><span class="status {{ s.status|lower }}">{{ s.status }}</span></td>
+        <td class="actions">
+          <form method="POST" action="{{ url_for('update_status', submission_id=s.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="small-button" type="submit">{{ 'Undo' if s.status == 'Approved' else 'Approve' }}</button></form>
+          <form method="POST" action="{{ url_for('delete_submission', submission_id=s.id) }}" onsubmit="return confirm('Delete this submission?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="small-button danger" type="submit">Delete</button></form>
+        </td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+    <div class="empty"><div class="empty-icon">⌁</div><h3>No submissions yet</h3><p>When someone submits an auction, it will appear here.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

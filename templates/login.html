@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | HugoSMP{% endblock %}
+{% block content %}
+<section class="hero compact"><div class="eyebrow">RESTRICTED AREA</div><h1>ADMIN <span>ACCESS.</span></h1><p class="lead">Sign in to manage community auction submissions.</p></section>
+<section class="panel narrow">
+  <h2>Welcome back</h2>
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="password">Admin password</label>
+    <input id="password" name="password" type="password" placeholder="Enter your password" required autofocus>
+    <button class="button primary full" type="submit">LOG IN <span>→</span></button>
+  </form>
+  <p class="fine-print">The admin password is configured privately in your hosting environment, not in this code.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Submit an Auction | HugoSMP{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow"><span class="pulse"></span> HUGOSMP COMMUNITY MARKET</div>
+  <h1>PUT YOUR ITEM<br><span>UP FOR AUCTION.</span></h1>
+  <p class="lead">Got something to sell? Send in your auction details below. The auction team will review your submission.</p>
+</section>
+<section class="panel form-panel">
+  <div class="panel-heading">
+    <div><div class="eyebrow">NEW LISTING</div><h2>Submit your item</h2></div>
+    <span class="step-tag">01 / 01</span>
+  </div>
+  <form method="POST" action="{{ url_for('home') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Minecraft username</label>
+    <input id="username" name="username" maxlength="32" placeholder="e.g. Steve123" required>
+    <label for="item">What are you selling?</label>
+    <input id="item" name="item" maxlength="120" placeholder="e.g. Enchanted Diamond Pickaxe" required>
+    <label for="starting_price">Starting price <span class="muted">(in-game currency)</span></label>
+    <div class="price-wrap"><input id="starting_price" name="starting_price" type="number" min="0.01" max="9999999999.99" step="0.01" placeholder="1000" required><span>COINS</span></div>
+    <button class="button primary full" type="submit">SUBMIT AUCTION REQUEST <span>→</span></button>
+  </form>
+  <p class="fine-print">Please double-check your details before submitting. Submissions are sent to the site admin for review.</p>
+</section>
+{% endblock %}
