@@ -10,15 +10,24 @@ from werkzeug.security import check_password_hash, generate_password_hash
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-this-before-deploying")
 
+
 database_url = os.environ.get("DATABASE_URL", "sqlite:///auction.db")
 
 if database_url.startswith("postgres://"):
-    database_url = database_url.replace("postgres://", "postgresql://", 1)
+    database_url = database_url.replace(
+        "postgres://", "postgresql://", 1
+    )
 
 if database_url.startswith("postgresql+psycopg://"):
     database_url = database_url.replace(
         "postgresql+psycopg://",
+        "postgresql+psycopg2://",
+        1
+    )
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
         "postgresql://",
+        "postgresql+psycopg2://",
         1
     )
 
@@ -27,6 +36,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = os.environ.get("COOKIE_SECURE", "false").lower() == "true"
+
 
 db = SQLAlchemy(app)
 csrf = CSRFProtect(app)
